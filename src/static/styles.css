@@ -1082,3 +1082,11 @@ label img {
 .table-filter input[type='search'] {
   margin: 0.5rem 0;
 }
+
+/* Inline SVG icons (replacing Font Awesome) */
+svg[viewBox='0 0 512 512'] {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}

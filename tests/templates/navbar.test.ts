@@ -119,11 +119,8 @@ describe('navBar', () => {
       {label: 'Log out', href: '/log-out'},
     ]);
     expect(
-      page.querySelector('.page-nav__profile-menu .fa-circle-user')
-    ).not.toBeNull();
-    expect(
-      page.querySelector('.page-nav__profile-menu .fa-share-from-square')
-    ).not.toBeNull();
+      page.querySelectorAll('.page-nav__profile-menu svg[viewBox]').length
+    ).toStrictEqual(2);
   });
 
   it('renders tool drilldown links to equipment pages', () => {

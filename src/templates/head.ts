@@ -46,21 +46,6 @@ export const head = (title: HtmlSubstitution) => html`
       content="/static/favicons/browserconfig.xml"
     />
     <meta name="theme-color" content="#ffffff" />
-    <link
-      rel="preload"
-      href="/static/vendor/font-awesome/webfonts/fa-regular-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
-    />
-    <link
-      href="/static/vendor/font-awesome/css/fontawesome.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="/static/vendor/font-awesome/css/regular.min.css"
-      rel="stylesheet"
-    />
     <script>
       // Click-to-copy for [class=copy-text] elements (e.g. email addresses).
       // Progressive enhancement: without JS the text is still readable.

@@ -5,6 +5,15 @@ import {
 } from '../read-models/shared-state/return-types';
 import {User} from '../types';
 import {html, joinHtml, safe, sanitizeString} from '../types/html';
+import {
+  iconCalendar,
+  iconCircleUser,
+  iconComments,
+  iconCompass,
+  iconEnvelope,
+  iconNewspaper,
+  iconShareFromSquare,
+} from './icons';
 import {loggedInUserSquare} from './logged-in-user-square';
 
 type NavBarEquipment = Readonly<{
@@ -53,22 +62,22 @@ const externalSiteLinks = [
   {
     href: 'https://equipment.makespace.org',
     label: 'Equipment website',
-    iconClass: 'fa-compass',
+    icon: iconCompass,
   },
   {
     href: 'https://web.makespace.org',
     label: 'Makespace website',
-    iconClass: 'fa-newspaper',
+    icon: iconNewspaper,
   },
   {
     href: 'https://www.meetup.com/makespace/',
     label: 'Meetup',
-    iconClass: 'fa-calendar',
+    icon: iconCalendar,
   },
   {
     href: 'https://groups.google.com/g/cammakespace',
     label: 'Google Groups',
-    iconClass: 'fa-envelope',
+    icon: iconEnvelope,
   },
 ] as const;
 
@@ -80,7 +89,7 @@ const renderSiteLink = (link: (typeof externalSiteLinks)[number]) => html`
     rel="noreferrer"
   >
     <span class="page-nav__site-icon" aria-hidden="true">
-      <i class="fa-regular ${safe(link.iconClass)}"></i>
+      ${link.icon}
     </span>
     <span>${sanitizeString(link.label)}</span>
   </a>
@@ -225,7 +234,7 @@ export const renderCommunityLinks = () => html`
     ${joinHtml(externalSiteLinks.map(renderSiteLink))}
     <div class="page-nav__site-link page-nav__site-link--unavailable">
       <span class="page-nav__site-icon" aria-hidden="true">
-        <i class="fa-regular fa-comments"></i>
+        ${iconComments}
       </span>
       <span>Discord - link under review</span>
     </div>
@@ -252,11 +261,11 @@ const renderProfilePanel = () => html`
   >
     <div class="page-nav__profile-menu">
       <a href="/me">
-        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+        ${iconCircleUser}
         <span>Your Profile</span>
       </a>
       <a href="/log-out">
-        <i class="fa-regular fa-share-from-square" aria-hidden="true"></i>
+        ${iconShareFromSquare}
         <span>Log out</span>
       </a>
     </div>
