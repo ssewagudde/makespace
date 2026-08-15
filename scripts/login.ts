@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import axios from 'axios';
 import open from 'open';
+import {execSync} from 'child_process';
 
 /**
  * An easy way to log into the dev server as a given user.
@@ -28,15 +29,27 @@ async function waitForNextMail(previously: Email[]): Promise<Email> {
   }
 }
 
+function openIncognito(url: string): void {
+  execSync(
+    `open -na "Google Chrome" --args --incognito "${url}"`,
+    {stdio: 'ignore'}
+  );
+}
+
 async function main() {
-  if (process.argv.length !== 3) {
-    console.error('usage: ./scripts/login.ts NAME');
+  const args = process.argv.slice(2);
+  const incognito = args.includes('--incognito');
+  const name = args.find(a => !a.startsWith('--'));
+
+  if (!name) {
+    console.error('usage: ./scripts/login.ts NAME [--incognito]');
     console.error('');
-    console.error('Log in as NAME@example.com on the dev server.');
+    console.error(
+      'Log in as NAME@example.com on the dev server. Use --incognito to open in a Chrome incognito window.'
+    );
     return 1;
   }
 
-  const name = process.argv[2];
   const email = `${name}@example.com`;
 
   const priorMail = await getAllMail();
@@ -59,7 +72,11 @@ async function main() {
   const m = data.match(re);
   if (m) {
     const loginUrl = m[1];
-    await open(loginUrl);
+    if (incognito) {
+      openIncognito(loginUrl);
+    } else {
+      await open(loginUrl);
+    }
   } else {
     console.error('Could not find login URL in email.');
     return 1;
