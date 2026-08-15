@@ -1077,3 +1077,8 @@ label img {
   justify-content: center;
   padding: 2rem 0;
 }
+
+/* Search box injected above filterable tables */
+.table-filter input[type='search'] {
+  margin: 0.5rem 0;
+}
